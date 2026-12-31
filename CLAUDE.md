@@ -12,6 +12,10 @@ restaurants, bars, clubs and any venue with a QR code). PUBLIC repo — never co
 - **Tipping is NOT built** and nothing on the page may suggest it works today: money to staff needs a licensed payment
   partner (Mollie Connect stays TESTMODE / parked) and the legal memo (shou-backend docs, board #138). No fees, payout
   times or "trusted by" claims until then.
+- **tipshou.com/<slug> → 301 theshou.com/tips/<slug>** (2026-12-31, vercel.json; the query, e.g. `?team=`, travels along; an unknown slug gets theshou.com's own
+  "not available" page). Redirects run BEFORE files on Vercel, so a new page here (`/about`) must be added to the pattern's exclusions; names with a dot
+  (robots.txt) never match. "Get started" → theshou.com/start?kind=restaurant (restaurants / bars set up a draft; guests can't pay a tip until the owner
+  switches online tips on). `node check.js` checks the pattern, the links and the inline script.
 - No analytics or cookies (the privacy note says so — change both together). Check pages at 375 px (no horizontal
   overflow) and syntax-check the inline script after editing.
 - Workflow, commit trailer and the nightly-build rules: shou-backend CLAUDE.md. Project knowledge: shou-backend

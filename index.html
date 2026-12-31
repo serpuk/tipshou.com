@@ -62,6 +62,9 @@
   .consent input { width: 20px; min-height: 20px; height: 20px; margin-top: 2px; flex: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   button { min-height: 48px; border: 0; border-radius: 999px; background: var(--grad); color: #1a0b12; font: 600 16px var(--sans); cursor: pointer; padding: 0 22px; }
+  .start { border: 1px solid var(--line-2); border-radius: 22px; padding: 26px; margin: 0 0 48px; background: rgba(255,207,77,.06); }
+  .start h2 { margin: 0 0 10px; } .start p { margin: 0 0 18px; color: var(--soft); max-width: 40rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; border-radius: 999px; background: var(--grad); color: #1a0b12; font: 600 16px var(--sans); padding: 0 26px; text-decoration: none; }
   button[disabled] { opacity: .6; cursor: progress; }
   .msg { min-height: 1.4em; margin: 0; font-size: 15px; }
   .msg.ok { color: var(--gold); } .msg.err { color: #ff8a8a; }
@@ -72,7 +75,7 @@
   footer a:hover { text-decoration: underline; }
   @media (max-width: 720px) {
     body { font-size: 16px; } .wrap { padding: 0 16px; }
-    .steps { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .panel { padding: 20px; }
+    .steps { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .panel, .start { padding: 20px; }
   }
 </style>
 </head>
@@ -85,6 +88,12 @@
   <ul class="for" aria-label="Made for">
     <li>Hotels</li><li>Holiday apartments</li><li>Restaurants</li><li>Bars</li><li>Clubs</li><li>Any venue</li>
   </ul>
+
+  <section class="start" id="start" aria-labelledby="st-h">
+    <h2 id="st-h">Restaurants and bars: set up your tip page now</h2>
+    <p>Add your team, choose how tips are shared and print your QR cards. No subscription. Guests can't pay a tip yet: online tips open soon.</p>
+    <a class="btn" href="https://theshou.com/start?kind=restaurant">Get started</a>
+  </section>
 
   <h2>How it will work</h2>
   <ol class="steps">
