@@ -4,4 +4,6 @@
 
 - [Home and waitlist](https://tipshou.com/): what it is, how it will work, join the waitlist.
 - [Privacy](https://tipshou.com/privacy): what the waitlist stores.
-- Tipping is not available yet.
+- [Set up a tip page](https://theshou.com/start?kind=restaurant): for restaurants and bars, on theshou.com. No subscription.
+- tipshou.com/<place> sends guests on to that place's tip page, theshou.com/tips/<place>.
+- Guests can't pay a tip online yet.
