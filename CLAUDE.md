@@ -1,7 +1,7 @@
 # tipshou.com
 
 The static site **tipshou.com**: the waitlist page for **Tip & Shou** (guests tip the staff of hotels, apartments,
-restaurants, bars, clubs and any venue with a QR code). PUBLIC repo — never commit secrets. Own Vercel project; deploys
+restaurants, bars, clubs, salons and any other place with a QR code). PUBLIC repo — never commit secrets. Own Vercel project; deploys
 `main` automatically.
 
 - `index.html` (hero, "how it will work", waitlist form), `privacy.html` (waitlist only), `404.html`, `robots.txt`,
@@ -14,7 +14,7 @@ restaurants, bars, clubs and any venue with a QR code). PUBLIC repo — never co
   times or "trusted by" claims until then.
 - **tipshou.com/<slug> → 301 theshou.com/tips/<slug>** (2026-12-31, vercel.json; the query, e.g. `?team=`, travels along; an unknown slug gets theshou.com's own
   "not available" page). Redirects run BEFORE files on Vercel, so a new page here (`/about`) must be added to the pattern's exclusions; names with a dot
-  (robots.txt) never match. "Get started" → theshou.com/start?kind=restaurant (restaurants / bars set up a draft; guests can't pay a tip until the owner
+  (robots.txt) never match. The two "set up" buttons → theshou.com/start?kind=restaurant and ?kind=other (any place sets up a draft since 2027-01-01, owner; guests can't pay a tip until the owner
   switches online tips on). `node check.js` checks the pattern, the links and the inline script.
 - No analytics or cookies (the privacy note says so — change both together). Check pages at 375 px (no horizontal
   overflow) and syntax-check the inline script after editing.

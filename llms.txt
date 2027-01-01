@@ -1,9 +1,9 @@
 # Tip & Shou
 
-> Tip & Shou (coming soon) lets guests tip the staff of hotels, holiday apartments, restaurants, bars, clubs and any venue with a QR code: no app, in the guest's language. Made by Shou (theshou.com, shou.be).
+> Tip & Shou (online tips open soon) lets guests tip the staff of restaurants, bars, clubs, hair and beauty salons, massage and spa, hotels, holiday apartments and any other place with a QR code: no app, in the guest's language. Made by Shou (theshou.com, shou.be).
 
 - [Home and waitlist](https://tipshou.com/): what it is, how it will work, join the waitlist.
 - [Privacy](https://tipshou.com/privacy): what the waitlist stores.
-- [Set up a tip page](https://theshou.com/start?kind=restaurant): for restaurants and bars, on theshou.com. No subscription.
+- [Set up a tip page](https://theshou.com/start?kind=restaurant): for restaurants, bars, clubs, salons, spas and any other place, on theshou.com. No subscription.
 - tipshou.com/<place> sends guests on to that place's tip page, theshou.com/tips/<place>.
 - Guests can't pay a tip online yet.
