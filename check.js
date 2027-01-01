@@ -7,10 +7,14 @@ assert.ok(r && r.statusCode === 301, 'the tip page redirect');
 const m = /^\/:slug\((.*)\)$/.exec(r.source); assert.ok(m, 'one named slug');
 const re = new RegExp('^/(' + m[1] + ')/?$');
 const to = p => { const x = re.exec(p); return x ? r.destination.replace(':slug', x[1]) : null; };
-for (const s of ['sample-restaurant', 'chez-test', 'privacy-bar', 'index2', '404-club', 'a1']) assert.strictEqual(to('/' + s), 'https://theshou.com/tips/' + s, s);
+for (const s of ['sample-restaurant', 'fr-bar', 'de-club', 'nlx', 'chez-test', 'privacy-bar', 'index2', '404-club', 'a1']) assert.strictEqual(to('/' + s), 'https://theshou.com/tips/' + s, s);
 for (const p of ['/', '/privacy', '/privacy/', '/index', '/404', '/robots.txt', '/icon.svg', '/sitemap.xml', '/llms.txt', '/a/b', '/-x', '/x_y']) assert.strictEqual(to(p), null, p);
 for (const f of fs.readdirSync(__dirname).filter(f => f.endsWith('.html'))) assert.strictEqual(to('/' + f.replace(/\.html$/, '')), null, f + ' must be excluded from the redirect');
-const h = fs.readFileSync(__dirname + '/index.html', 'utf8');
-assert.ok(['restaurant', 'other'].every(k => h.includes('href="https://theshou.com/start?kind=' + k + '"')) && h.includes('id="wl"'), 'Get started + the waitlist');
-for (const s of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(s[1]);
+// The page and its French, Dutch and German versions (written by marketing/build.js; `node marketing/build.js --check` = up to date, needs playwright).
+for (const l of ['en', 'fr', 'nl', 'de']) {
+  const h = fs.readFileSync(`${__dirname}/${l === 'en' ? 'index' : l}.html`, 'utf8');
+  assert.ok(h.includes(`<html lang="${l}"`) && h.includes(`<link rel="canonical" href="https://tipshou.com/${l === 'en' ? '' : l}">`), l + ' address');
+  assert.ok(['restaurant', 'other'].every(k => h.includes('href="https://theshou.com/start?kind=' + k + (l === 'en' ? '' : '&amp;lang=' + l) + '"')) && h.includes('id="wl"'), l + ': Get started + the waitlist');
+  for (const s of h.matchAll(/<script(?: data-en-only)?>([\s\S]*?)<\/script>/g)) new Function(s[1]);
+}
 console.log('all checks passed');
