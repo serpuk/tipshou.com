@@ -11,6 +11,6 @@ for (const s of ['sample-restaurant', 'chez-test', 'privacy-bar', 'index2', '404
 for (const p of ['/', '/privacy', '/privacy/', '/index', '/404', '/robots.txt', '/icon.svg', '/sitemap.xml', '/llms.txt', '/a/b', '/-x', '/x_y']) assert.strictEqual(to(p), null, p);
 for (const f of fs.readdirSync(__dirname).filter(f => f.endsWith('.html'))) assert.strictEqual(to('/' + f.replace(/\.html$/, '')), null, f + ' must be excluded from the redirect');
 const h = fs.readFileSync(__dirname + '/index.html', 'utf8');
-assert.ok(h.includes('href="https://theshou.com/start?kind=restaurant"') && h.includes('id="wl"'), 'Get started + the waitlist');
+assert.ok(['restaurant', 'other'].every(k => h.includes('href="https://theshou.com/start?kind=' + k + '"')) && h.includes('id="wl"'), 'Get started + the waitlist');
 for (const s of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(s[1]);
 console.log('all checks passed');
