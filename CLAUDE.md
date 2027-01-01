@@ -20,3 +20,7 @@ restaurants, bars, clubs, salons and any other place with a QR code). PUBLIC rep
   overflow) and syntax-check the inline script after editing.
 - Workflow, commit trailer and the nightly-build rules: shou-backend CLAUDE.md. Project knowledge: shou-backend
   `docs/project-notes.md`.
+- **French, Dutch, German (2027-01-02, owner: one page per language, not per country):** `fr.html`, `nl.html`, `de.html` are WRITTEN by `node marketing/build.js` from index.html +
+  `marketing/<lang>.json` (English text = the key; needs playwright; `--check` = up to date, `--keys` = the texts). Never edit them by hand; a changed English sentence = its three
+  translations + a build in the same PR. `marketing/build.js` is a copy of theshou.com's `.github/marketing/build.js` (keep in step). `noindex` until a native speaker has read a language:
+  then add it to `INDEXED` and to sitemap.xml. No redirect by country: a language menu + one line on the English page (nothing stored). `/fr`, `/nl`, `/de` are left out of the slug redirect.

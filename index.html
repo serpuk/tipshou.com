@@ -37,6 +37,15 @@
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   header { padding: 28px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  /* the page in other languages (marketing/build.js) */
+  .lgs { position: relative; font-weight: 600; font-size: 14px; }
+  .lgs summary { list-style: none; cursor: pointer; padding: 11px 14px; border: 1px solid var(--line-2); border-radius: 999px; line-height: 1; }
+  .lgs summary::-webkit-details-marker { display: none; } .lgs summary::after { content: "▾"; margin-left: 6px; font-size: 11px; color: var(--muted); }
+  .lgs div { position: absolute; right: 0; top: calc(100% + 8px); min-width: 150px; background: #1b1521; border: 1px solid var(--line-2); border-radius: 14px; padding: 6px; z-index: 5; }
+  .lgs div a, .lgs div b { display: block; padding: 11px 12px; border-radius: 9px; text-decoration: none; font-size: 15px; line-height: 1.2; }
+  .lgs div b { background: rgba(255,255,255,.07); } .lgs div a:hover { background: rgba(255,255,255,.05); }
+  .lgtip { text-align: center; padding: 4px 12px; background: var(--grad); color: #1a0b12; font-size: 15px; } .lgtip a { display: inline-block; padding: 8px 0; font-weight: 600; }
   .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 26px/1 var(--serif); }
   .brand img { width: 32px; height: 32px; }
   main { flex: 1; padding: 16px 0 56px; }
@@ -81,7 +90,7 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Tip &amp; Shou</a></div></header>
+<header><div class="wrap"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Tip &amp; Shou</a><details class="lgs" data-langs><summary aria-label="Language: English">EN</summary><div><b lang="en" aria-current="true">English</b><a href="/fr" hreflang="fr" lang="fr">Français</a><a href="/nl" hreflang="nl" lang="nl">Nederlands</a><a href="/de" hreflang="de" lang="de">Deutsch</a></div></details></div></header>
 <main><div class="wrap">
   <span class="eyebrow">Coming soon</span>
   <h1>Tips that reach <em>your team</em>.</h1>
@@ -125,7 +134,7 @@
         <label>Name of the place (optional)<input type="text" name="venue" maxlength="120" autocomplete="organization"></label>
       </div>
       <label>City (optional)<input type="text" name="city" maxlength="80" autocomplete="address-level2"></label>
-      <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="hp" aria-hidden="true" data-no-i18n>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <label class="consent"><input type="checkbox" name="consent" required><span>Email me when Tip &amp; Shou launches. I can unsubscribe at any time. See the <a href="/privacy">privacy note</a>.</span></label>
       <button type="submit">Join the waitlist</button>
       <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
@@ -137,26 +146,36 @@
 <script>
 (function () {
   var f = document.getElementById('wl'), m = document.getElementById('wl-msg'), b = f.querySelector('button');
+  var LG = document.documentElement.lang;
   var API = 'https://shou-backend.vercel.app/api/tip-waitlist';
   function say(t, ok) { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(f);
     var email = String(d.get('email') || '').trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('Please enter a valid email address.');
-    if (!d.get('kind')) return say('Please choose what you run.');
-    if (!f.consent.checked) return say('Please tick the box so we may email you at launch.');
-    b.disabled = true; say('Sending…', true);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say(/*t*/'Please enter a valid email address.');
+    if (!d.get('kind')) return say(/*t*/'Please choose what you run.');
+    if (!f.consent.checked) return say(/*t*/'Please tick the box so we may email you at launch.');
+    b.disabled = true; say(/*t*/'Sending…', true);
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
       email: email, kind: d.get('kind'), venue: d.get('venue'), city: d.get('city'), website: d.get('website'),
-      consent: true, lang: (navigator.language || 'en').slice(0, 2).toLowerCase()
+      consent: true, lang: (LG !== 'en' ? LG : navigator.language || 'en').slice(0, 2).toLowerCase()
     }) }).then(function (r) {
-      if (r.ok) { f.reset(); say("You're on the list. We'll email you when Tip & Shou is ready.", true); }
-      else if (r.status === 429) say('Too many tries — please wait a minute.');
-      else return r.json().then(function (j) { say((j && j.error) || 'Something went wrong. Please try again.'); });
-    }).catch(function () { say('Something went wrong. Please try again.'); })
+      if (r.ok) { f.reset(); say(/*t*/'You’re on the list. We’ll email you when Tip & Shou is ready.', true); }
+      else if (r.status === 429) say(/*t*/'Too many tries — please wait a minute.');
+      else return r.json().then(function (j) { say((LG === 'en' && j && j.error) || /*t*/'Something went wrong. Please try again.'); });
+    }).catch(function () { say(/*t*/'Something went wrong. Please try again.'); })
       .finally(function () { b.disabled = false; });
   });
+})();
+</script>
+<!-- a reader whose browser is French, Dutch or German: one line that the page exists in that language; never a redirect, nothing stored -->
+<script data-en-only>
+(function () {
+  var l = (navigator.language || '').slice(0, 2).toLowerCase(), t = { fr: 'Cette page existe en français', nl: 'Deze pagina is er ook in het Nederlands', de: 'Diese Seite gibt es auch auf Deutsch' }[l];
+  if (!t) return;
+  var d = document.createElement('div'); d.className = 'lgtip'; d.lang = l; d.innerHTML = '<a href="/' + l + '">' + t + ' →</a>';
+  document.body.insertBefore(d, document.body.firstChild);
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.tipshou.com" }], "destination": "https://tipshou.com/:path*", "permanent": true },
-    { "source": "/:slug((?!(?:privacy|index|404)(?:/|$))[a-zA-Z0-9][a-zA-Z0-9-]{1,60})", "destination": "https://theshou.com/tips/:slug", "statusCode": 301 }
+    { "source": "/:slug((?!(?:privacy|index|404|fr|nl|de)(?:/|$))[a-zA-Z0-9][a-zA-Z0-9-]{1,60})", "destination": "https://theshou.com/tips/:slug", "statusCode": 301 }
   ],
   "headers": [
     {
